@@ -267,7 +267,7 @@
 
       useEffect(() => {
         const closeWithEscape = (event) => {
-          if (event.key !== "Escape" || travel || caught || broke || locationModal?.phase === "time" || notice?.returnTrip) return;
+          if (event.key !== "Escape" || travel || caught || broke || locationModal?.phase === "payment" || notice?.returnTrip) return;
           setAirportOpen(false);
           setLocationModal(null);
           setNotice(null);
@@ -303,6 +303,8 @@
       const animateLocationVisit = (location, clue) => {
         const start = gameTime;
         const end = gameTime + 120;
+        const startWallet = wallet;
+        const endWallet = wallet - 100;
         const animationDuration = 1050;
         const startedAt = performance.now();
 
@@ -310,18 +312,18 @@
           ...location,
           clue,
           alreadyVisited: false,
-          phase: "time",
-          displayTime: start,
+          phase: "payment",
+          displayWallet: startWallet,
           progress: 0
         });
 
         const frame = (now) => {
           const raw = Math.min((now - startedAt) / animationDuration, 1);
-          const displayTime = start + (end - start) * easeInOutCubic(raw);
+          const displayWallet = startWallet + (endWallet - startWallet) * easeInOutCubic(raw);
 
           setLocationModal(previous => previous && ({
             ...previous,
-            displayTime,
+            displayWallet,
             progress: raw
           }));
 
@@ -331,7 +333,7 @@
           }
 
           setGameTime(end);
-          setWallet(previous => previous - 100);
+          setWallet(endWallet);
           setVisited(previous => [...previous, `${stage}-${location.id}`]);
           if (clue) {
             setCluesFound(previous => [...previous, { stage, location: location.label, clue }]);
@@ -339,7 +341,7 @@
           setLocationModal(previous => previous && ({
             ...previous,
             phase: "dialogue",
-            displayTime: end,
+            displayWallet: endWallet,
             progress: 1
           }));
         };
@@ -352,14 +354,15 @@
 
         const start = gameTime;
         const end = gameTime + destination.duration;
+        const travelCost = getTravelCost(destination.duration);
+        const startWallet = wallet;
+        const endWallet = wallet - travelCost;
         const animationDuration = 2400;
         const startedAt = performance.now();
 
-        setWallet(previous => previous - getTravelCost(destination.duration));
-
         setTravel({
           destination,
-          displayTime: start,
+          displayWallet: startWallet,
           progress: 0
         });
 
@@ -367,11 +370,11 @@
           const elapsed = now - startedAt;
           const raw = Math.min(elapsed / animationDuration, 1);
           const eased = easeInOutCubic(raw);
-          const value = start + (end - start) * eased;
+          const displayWallet = startWallet + (endWallet - startWallet) * eased;
 
           setTravel({
             destination,
-            displayTime: value,
+            displayWallet,
             progress: raw
           });
 
@@ -379,6 +382,7 @@
             animationRef.current = requestAnimationFrame(frame);
           } else {
             setGameTime(end);
+            setWallet(endWallet);
             setTimeout(() => finishTravel(destination), 350);
           }
         };
@@ -419,6 +423,9 @@
       const animateReturn = (returnTrip) => {
         const start = gameTime;
         const end = gameTime + returnTrip.duration;
+        const returnCost = getTravelCost(returnTrip.duration);
+        const startWallet = wallet;
+        const endWallet = wallet - returnCost;
         const animationDuration = 2400;
         const startedAt = performance.now();
         const destination = { city: returnTrip.city, flag: returnTrip.flag };
@@ -426,18 +433,18 @@
         setTravel({
           destination,
           returning: true,
-          displayTime: start,
+          displayWallet: startWallet,
           progress: 0
         });
 
         const frame = (now) => {
           const raw = Math.min((now - startedAt) / animationDuration, 1);
-          const displayTime = start + (end - start) * easeInOutCubic(raw);
+          const displayWallet = startWallet + (endWallet - startWallet) * easeInOutCubic(raw);
 
           setTravel({
             destination,
             returning: true,
-            displayTime,
+            displayWallet,
             progress: raw
           });
 
@@ -447,7 +454,7 @@
           }
 
           setGameTime(end);
-          setWallet(previous => previous - getTravelCost(returnTrip.duration));
+          setWallet(endWallet);
           setTimeout(() => setTravel(null), 350);
         };
 
@@ -743,7 +750,7 @@
                     <h2 className="mt-1 text-2xl font-black text-white">{locationModal.label}</h2>
                     <p className="mt-1 text-sm text-slate-500">{locationModal.description}</p>
                   </div>
-                  {locationModal.phase !== "time" && (
+                  {locationModal.phase !== "payment" && (
                     <button
                       onClick={() => setLocationModal(null)}
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
@@ -755,13 +762,13 @@
                 </div>
 
                 <div className="mt-6 rounded-3xl border border-white/10 bg-slate-950/40 p-5">
-                  {locationModal.phase === "time" ? (
+                  {locationModal.phase === "payment" ? (
                     <div className="py-5 text-center">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-cyan-300">Tempo de investigação</p>
-                      <p className="mt-3 text-sm text-slate-400">Chegando a {locationModal.label}...</p>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-amber-300">Pagamento do deslocamento</p>
+                      <p className="mt-3 text-sm text-slate-400">Indo para {locationModal.label}...</p>
                       <p className="mt-1 text-xs text-amber-300">Custo da visita: {formatCurrency(100)} · Duração: 2h</p>
-                      <p className="mt-3 font-mono text-5xl font-black tabular-nums text-cyan-300 sm:text-6xl">
-                        {formatTime(locationModal.displayTime)}
+                      <p className="mt-3 font-mono text-4xl font-black tabular-nums text-amber-300 sm:text-5xl">
+                        {formatCurrency(locationModal.displayWallet)}
                       </p>
                       <div className="mx-auto mt-5 h-1.5 max-w-xs overflow-hidden rounded-full bg-white/10">
                         <div
@@ -799,7 +806,7 @@
                   )}
                 </div>
 
-                {locationModal.phase !== "time" && (
+                {locationModal.phase !== "payment" && (
                   <button
                     onClick={() => setLocationModal(null)}
                     className="mt-5 w-full rounded-2xl bg-cyan-300 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-200"
@@ -825,9 +832,9 @@
                   </h2>
 
                   <div className="mx-auto mt-7 max-w-md rounded-3xl border border-white/10 bg-slate-950/55 p-6">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-500">Horário estimado</p>
-                    <p className="mt-2 font-mono text-5xl font-black tabular-nums text-cyan-300 sm:text-6xl">
-                      {formatTime(travel.displayTime)}
+                    <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-500">Carteira após a viagem</p>
+                    <p className="mt-2 font-mono text-4xl font-black tabular-nums text-amber-300 sm:text-5xl">
+                      {formatCurrency(travel.displayWallet)}
                     </p>
                   </div>
 
@@ -839,9 +846,9 @@
                       ></div>
                     </div>
                     <div className="mt-3 flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                      <span>Decolagem</span>
-                      <span>Em trânsito</span>
-                      <span>Pouso</span>
+                      <span>Partida</span>
+                      <span>Pagamento</span>
+                      <span>Chegada</span>
                     </div>
                   </div>
                 </div>
