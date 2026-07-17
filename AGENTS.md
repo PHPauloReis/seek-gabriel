@@ -20,7 +20,7 @@ Este projeto é uma página única (`index.html`) para o jogo **Pra onde foi Gab
 - Cada cidade apresenta quatro locais de investigação, dos quais exatamente três possuem informantes.
 - Em etapas normais, as pistas dos informantes devem descrever a próxima cidade/país da sequência sorteada, nunca a cidade atual. Na cidade final, use mensagens de proximidade que indiquem que Gabriel Tito está perto.
 - Duas visitas com informantes na mesma etapa nunca podem registrar a mesma pista.
-- A partida começa no Brasil com carteira de R$ 50.000,00. Uma primeira visita a um local da cidade custa R$ 100,00 e consome duas horas; visitas repetidas não cobram novamente.
+- A partida começa no Brasil com carteira de R$ 25.000,00. Uma primeira visita a um local da cidade custa R$ 100,00 e consome duas horas; visitas repetidas não cobram novamente.
 - O aeroporto oferece três destinos; apenas um deve avançar o roteiro.
 - Cada rota aérea deve exibir duração e tarifa. Use as faixas: até 4h = R$ 1.000,00; até 5h = R$ 1.500,00; até 6h = R$ 2.500,00; acima de 6h = R$ 4.000,00.
 - Como os pares de cidades agora são sorteados, calcule uma estimativa determinística de duração em horas inteiras para cada par de rota. Exiba somente horas completas, como `3h` ou `6h`.
