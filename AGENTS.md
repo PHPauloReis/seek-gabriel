@@ -43,6 +43,7 @@ Mantenha o `README.md` atualizado com as regras de jogo, instruções de execuç
 ## Qualidade e acessibilidade
 
 - Mantenha foco visível em controles interativos e textos alternativos/`aria-label` quando o botão não tiver um rótulo textual claro.
+- Em telas menores que `sm`, evite alturas mínimas fixas no painel de investigação e compacte a imagem central para não criar espaço vazio antes das ações.
 - Modais devem usar `role="dialog"`, `aria-modal="true"` e ter um mecanismo claro de fechamento, quando aplicável.
 - Teste manualmente o fluxo: visitar locais, escolher rota correta e incorreta, animação de viagem, captura e reinício.
 - Ao testar uma rota incorreta, confirme a sequência completa: ida com redução animada da carteira, chegada normal à cidade de desvio sem pistas, escolha manual do retorno e retomada da cidade original.
