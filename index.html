@@ -53,111 +53,42 @@
   <script type="text/babel">
     const { useEffect, useRef, useState } = React;
 
-    const itinerary = [
-      {
-        country: "Brasil",
-        city: "Salvador",
-        flag: "🇧🇷",
-        code: "BRA",
-        accent: "from-emerald-500 to-cyan-500",
-        clues: [
-          "Ele pediu informações sobre pirâmides antigas e mercados muito coloridos.",
-          "Ouvi dizer que ele queria provar tacos em uma cidade enorme da América do Norte.",
-          "Ele carregava um guia de viagem com a bandeira verde, branca e vermelha."
-        ],
-        destinations: [
-          { country: "Estados Unidos", city: "Nova York", flag: "🇺🇸", correct: false, duration: 360 },
-          { country: "Canadá", city: "Toronto", flag: "🇨🇦", correct: false, duration: 420 },
-          { country: "México", city: "Cidade do México", flag: "🇲🇽", correct: true, duration: 360 }
-        ]
-      },
-      {
-        country: "México",
-        city: "Cidade do México",
-        flag: "🇲🇽",
-        code: "MEX",
-        accent: "from-orange-500 to-rose-500",
-        clues: [
-          "Ele comentou sobre um país cortado pelo rio Nilo e vastos desertos.",
-          "Perguntou como se dizia 'obrigado' em árabe.",
-          "Vi um mapa com Cartum marcado a caneta vermelha."
-        ],
-        destinations: [
-          { country: "Irlanda", city: "Dublin", flag: "🇮🇪", correct: false, duration: 360 },
-          { country: "Sudão", city: "Cartum", flag: "🇸🇩", correct: true, duration: 600 },
-          { country: "Grécia", city: "Atenas", flag: "🇬🇷", correct: false, duration: 480 }
-        ]
-      },
-      {
-        country: "Sudão",
-        city: "Cartum",
-        flag: "🇸🇩",
-        code: "SDN",
-        accent: "from-blue-500 to-violet-500",
-        clues: [
-          "Ele procurava castelos medievais e uma capital cercada por montanhas.",
-          "Ouvi o nome Bucareste durante uma ligação apressada.",
-          "O suspeito queria conhecer o país de Drácula."
-        ],
-        destinations: [
-          { country: "Turquia", city: "Istambul", flag: "🇹🇷", correct: false, duration: 180 },
-          { country: "Paquistão", city: "Islamabad", flag: "🇵🇰", correct: false, duration: 300 },
-          { country: "Romênia", city: "Bucareste", flag: "🇷🇴", correct: true, duration: 240 }
-        ]
-      },
-      {
-        country: "Romênia",
-        city: "Bucareste",
-        flag: "🇷🇴",
-        code: "ROU",
-        accent: "from-fuchsia-500 to-red-500",
-        clues: [
-          "Ele queria visitar um país escandinavo conhecido por seu design e bicicletas.",
-          "Vi uma passagem para Copenhague escondida em seu casaco.",
-          "Gabriel Tito perguntou sobre a estátua da Pequena Sereia."
-        ],
-        destinations: [
-          { country: "Dinamarca", city: "Copenhague", flag: "🇩🇰", correct: true, duration: 60 },
-          { country: "Síria", city: "Damasco", flag: "🇸🇾", correct: false, duration: 240 },
-          { country: "Nepal", city: "Catmandu", flag: "🇳🇵", correct: false, duration: 360 }
-        ]
-      },
-      {
-        country: "Dinamarca",
-        city: "Copenhague",
-        flag: "🇩🇰",
-        code: "DNK",
-        accent: "from-rose-500 to-red-500",
-        clues: [
-          "Ele foi visto perto de pubs tradicionais e procurava uma ilha verde.",
-          "Um informante ouviu Gabriel Tito falar sobre Dublin e música celta.",
-          "A última passagem dele tinha um trevo desenhado no canto."
-        ],
-        destinations: [
-          { country: "Filipinas", city: "Manila", flag: "🇵🇭", correct: false, duration: 540 },
-          { country: "Portugal", city: "Lisboa", flag: "🇵🇹", correct: false, duration: 120 },
-          { country: "Irlanda", city: "Dublin", flag: "🇮🇪", correct: true, duration: 60 }
-        ]
-      },
-      {
-        country: "Irlanda",
-        city: "Dublin",
-        flag: "🇮🇪",
-        code: "IRL",
-        accent: "from-emerald-500 to-cyan-500",
-        clues: [
-          "O suspeito está nesta cidade. Ele foi visto perto de um antigo teatro.",
-          "Ele não embarcou em nenhum voo. Deve estar escondido por aqui.",
-          "Um informante afirmou que ele planeja sair ao anoitecer."
-        ],
-        destinations: [
-          { country: "Reino Unido", city: "Londres", flag: "🇬🇧", correct: false, duration: 60 },
-          { country: "França", city: "Paris", flag: "🇫🇷", correct: false, duration: 60 },
-          { country: "Espanha", city: "Madri", flag: "🇪🇸", correct: false, duration: 60 }
-        ],
-        final: true
-      }
-    ];
+    const worldLocations = [
+      ["Brasil", "Salvador", "🇧🇷", "BRA", ["Eu ouvi ele dizer que queria comer um acarajé.", "Ele passou por aqui vestindo uma camisa do Palmeiras.", "Ele comentou que queria conhecer o Cristo Redentor."]],
+      ["Estados Unidos", "Nova York", "🇺🇸", "USA", ["Ouvi dizer que ele queria conhecer a Disney.", "Ele comentou que queria conhecer a sede da Microsoft.", "Achei estranho, mas ele comentou que queria comer macarrão com leite."]],
+      ["Canadá", "Toronto", "🇨🇦", "CAN", ["Ele comentou que queria conhecer as Cataratas do Niágara.", "Ouvi dizer que ele queria experimentar poutine.", "Ele perguntou como chegar à CN Tower."]],
+      ["México", "Cidade do México", "🇲🇽", "MEX", ["Ele comentou que queria conhecer Chichén Itzá.", "Ouvi dizer que ele queria comer tacos autênticos.", "Ele perguntou onde ficava a Casa Azul de Frida Kahlo."]],
+      ["Argentina", "Buenos Aires", "🇦🇷", "ARG", ["Ele comentou que queria comer um bom bife argentino.", "Ouvi dizer que ele queria aprender tango.", "Ele perguntou onde ficava o Obelisco."]],
+      ["Chile", "Santiago", "🇨🇱", "CHL", ["Ele comentou que queria conhecer o Deserto do Atacama.", "Ouvi dizer que ele queria visitar uma vinícola.", "Ele perguntou sobre a Cordilheira dos Andes."]],
+      ["Colômbia", "Bogotá", "🇨🇴", "COL", ["Ele comentou que queria visitar Cartagena.", "Ouvi dizer que ele queria provar café colombiano.", "Ele perguntou onde ficava o Museu do Ouro."]],
+      ["Peru", "Lima", "🇵🇪", "PER", ["Ele comentou que queria conhecer Machu Picchu.", "Ouvi dizer que ele queria experimentar ceviche.", "Ele perguntou sobre as Linhas de Nazca."]],
+      ["Reino Unido", "Londres", "🇬🇧", "GBR", ["Ele comentou que queria conhecer o Big Ben.", "Ouvi dizer que ele queria visitar o Palácio de Buckingham.", "Ele perguntou sobre a Tower Bridge."]],
+      ["França", "Paris", "🇫🇷", "FRA", ["Ele comentou que queria subir na Torre Eiffel.", "Ouvi dizer que ele queria visitar o Museu do Louvre.", "Ele perguntou onde ficava a Catedral de Notre-Dame."]],
+      ["Alemanha", "Berlim", "🇩🇪", "DEU", ["Ele comentou que queria conhecer o Portão de Brandemburgo.", "Ouvi dizer que ele queria visitar o Muro de Berlim.", "Ele perguntou sobre o Castelo de Neuschwanstein."]],
+      ["Itália", "Roma", "🇮🇹", "ITA", ["Ele comentou que queria conhecer o Coliseu.", "Ouvi dizer que ele queria visitar o Vaticano.", "Ele perguntou sobre a Fontana di Trevi."]],
+      ["Espanha", "Madri", "🇪🇸", "ESP", ["Ele comentou que queria conhecer a Sagrada Família.", "Ouvi dizer que ele queria assistir a uma partida do Real Madrid.", "Ele perguntou sobre o Museu do Prado."]],
+      ["Portugal", "Lisboa", "🇵🇹", "PRT", ["Ele comentou que queria conhecer a Torre de Belém.", "Ouvi dizer que ele queria experimentar um pastel de nata.", "Ele perguntou sobre o Mosteiro dos Jerónimos."]],
+      ["Holanda", "Amsterdã", "🇳🇱", "NLD", ["Ele comentou que queria visitar os campos de tulipas.", "Ouvi dizer que ele queria conhecer a Casa de Anne Frank.", "Ele perguntou sobre os canais de Amsterdã."]],
+      ["Bélgica", "Bruxelas", "🇧🇪", "BEL", ["Ele comentou que queria experimentar chocolate belga.", "Ouvi dizer que ele queria comer waffles.", "Ele perguntou sobre o Atomium."]],
+      ["Suíça", "Zurique", "🇨🇭", "CHE", ["Ele comentou que queria conhecer os Alpes Suíços.", "Ouvi dizer que ele queria experimentar fondue.", "Ele perguntou sobre o Lago de Zurique."]],
+      ["Áustria", "Viena", "🇦🇹", "AUT", ["Ele comentou que queria visitar o Palácio de Schönbrunn.", "Ouvi dizer que ele queria assistir a um concerto de música clássica.", "Ele perguntou sobre a Ópera de Viena."]],
+      ["Irlanda", "Dublin", "🇮🇪", "IRL", ["Ele comentou que queria visitar o Temple Bar.", "Ouvi dizer que ele queria conhecer as Falésias de Moher.", "Ele perguntou sobre a Guinness Storehouse."]],
+      ["Grécia", "Atenas", "🇬🇷", "GRC", ["Ele comentou que queria conhecer a Acrópole.", "Ouvi dizer que ele queria visitar Santorini.", "Ele perguntou sobre o Partenon."]],
+      ["Rússia", "Moscou", "🇷🇺", "RUS", ["Ele comentou que queria conhecer a Praça Vermelha.", "Ouvi dizer que ele queria visitar o Kremlin.", "Ele perguntou sobre a Catedral de São Basílio."]],
+      ["Ucrânia", "Kiev", "🇺🇦", "UKR", ["Ele comentou que queria conhecer a Catedral de Santa Sofia.", "Ouvi dizer que ele queria visitar o Mosteiro das Cavernas.", "Ele perguntou sobre a Praça da Independência."]],
+      ["Turquia", "Istambul", "🇹🇷", "TUR", ["Ele comentou que queria visitar a Mesquita Azul.", "Ouvi dizer que ele queria conhecer a Basílica de Santa Sofia.", "Ele perguntou sobre o Grande Bazar."]],
+      ["Emirados Árabes Unidos", "Dubai", "🇦🇪", "ARE", ["Ele comentou que queria subir no Burj Khalifa.", "Ouvi dizer que ele queria fazer um safári no deserto.", "Ele perguntou sobre a Palm Jumeirah."]],
+      ["Arábia Saudita", "Riad", "🇸🇦", "SAU", ["Ele comentou que queria conhecer AlUla.", "Ouvi dizer que ele queria visitar Riad Boulevard.", "Ele perguntou sobre o Kingdom Centre."]],
+      ["Israel", "Jerusalém", "🇮🇱", "ISR", ["Ele comentou que queria visitar o Muro das Lamentações.", "Ouvi dizer que ele queria conhecer o Mar Morto.", "Ele perguntou sobre a Cidade Velha de Jerusalém."]],
+      ["Egito", "Cairo", "🇪🇬", "EGY", ["Ele comentou que queria conhecer as Pirâmides de Gizé.", "Ouvi dizer que ele queria visitar a Esfinge.", "Ele perguntou sobre o Museu Egípcio."]],
+      ["África do Sul", "Cidade do Cabo", "🇿🇦", "ZAF", ["Ele comentou que queria subir a Montanha da Mesa.", "Ouvi dizer que ele queria fazer um safári.", "Ele perguntou sobre o Cabo da Boa Esperança."]],
+      ["Índia", "Nova Délhi", "🇮🇳", "IND", ["Ele comentou que queria conhecer o Taj Mahal.", "Ouvi dizer que ele queria experimentar curry.", "Ele perguntou sobre o Forte Vermelho."]],
+      ["China", "Pequim", "🇨🇳", "CHN", ["Ele comentou que queria conhecer a Grande Muralha da China.", "Ouvi dizer que ele queria visitar a Cidade Proibida.", "Ele perguntou sobre a Praça da Paz Celestial."]],
+      ["Japão", "Tóquio", "🇯🇵", "JPN", ["Ele comentou que queria conhecer o Monte Fuji.", "Ouvi dizer que ele queria visitar Akihabara.", "Ele perguntou sobre o Templo Senso-ji."]],
+      ["Coreia do Sul", "Seul", "🇰🇷", "KOR", ["Ele comentou que queria conhecer o Palácio Gyeongbokgung.", "Ouvi dizer que ele queria experimentar kimchi.", "Ele perguntou sobre o bairro de Gangnam."]],
+      ["Tailândia", "Bangkok", "🇹🇭", "THA", ["Ele comentou que queria conhecer o Grande Palácio.", "Ouvi dizer que ele queria experimentar pad thai.", "Ele perguntou sobre os mercados flutuantes."]],
+      ["Austrália", "Sydney", "🇦🇺", "AUS", ["Ele comentou que queria conhecer a Ópera de Sydney.", "Ouvi dizer que ele queria visitar a Grande Barreira de Coral.", "Ele perguntou sobre a Harbour Bridge."]]
+    ].map(([country, city, flag, code, clues]) => ({ country, city, flag, code, clues, accent: "from-cyan-500 to-violet-500" }));
 
     const locationCatalog = [
       { id: "tour", label: "Ponto turístico", icon: "🏛️", description: "Monumentos e lugares históricos" },
@@ -169,12 +100,31 @@
       { id: "theater", label: "Teatro", icon: "🎭", description: "Bastidores e artistas locais" }
     ];
 
-    const informants = [
-      { name: "Júlia Mendes", role: "Repórter local", avatar: "JM" },
-      { name: "Ravi Patel", role: "Guia turístico", avatar: "RP" },
-      { name: "Marcos Silva", role: "Agente de segurança", avatar: "MS" },
-      { name: "Emma Clark", role: "Funcionária do local", avatar: "EC" }
+    const firstNames = [
+      "Ana", "Beatriz", "Caio", "Camila", "Diego", "Elisa", "Felipe", "Gabriela",
+      "Henrique", "Isabela", "João", "Larissa", "Lucas", "Marina", "Nicolas", "Paula",
+      "Rafael", "Sofia", "Thiago", "Valentina"
     ];
+
+    const lastNames = [
+      "Almeida", "Barbosa", "Campos", "Costa", "Ferreira", "Gomes", "Lima", "Martins",
+      "Mendes", "Nascimento", "Oliveira", "Pereira", "Ramos", "Rocha", "Santos", "Silva",
+      "Souza", "Teixeira", "Vieira", "Williams"
+    ];
+
+    const informantRoles = [
+      "Repórter local", "Guia turístico", "Agente de segurança", "Funcionário do local",
+      "Fotógrafa", "Motorista", "Pesquisador", "Vendedora"
+    ];
+
+    const finalProximityClues = [
+      "Você está bem perto dele.",
+      "Olhe ao seu redor e poderá ter uma surpresa.",
+      "Se fosse uma cobra, já teria te picado.",
+      "Ele acabou de passar por aqui. Não deixe o rastro esfriar.",
+      "Siga atento: Gabriel Tito está mais próximo do que parece."
+    ];
+
 
     const shuffle = (items) => {
       const shuffled = [...items];
@@ -185,14 +135,55 @@
       return shuffled;
     };
 
+    const randomItem = (items) => items[Math.floor(Math.random() * items.length)];
+
+    const createInformant = () => {
+      const firstName = randomItem(firstNames);
+      const lastName = randomItem(lastNames);
+      return {
+        name: `${firstName} ${lastName}`,
+        role: randomItem(informantRoles),
+        avatar: `${firstName[0]}${lastName[0]}`
+      };
+    };
+
+    const estimateDuration = (from, to) => {
+      const seed = from.code.charCodeAt(0) + from.code.charCodeAt(2) + to.code.charCodeAt(1);
+      return [120, 180, 240, 300, 360, 420, 480, 540, 600][seed % 9];
+    };
+
+    const createGameItinerary = () => [worldLocations[0], ...shuffle(worldLocations.slice(1)).slice(0, 5)].map((location, index, locations) => ({
+      ...location,
+      final: index === locations.length - 1
+    }));
+
+    const createRouteOptions = (stages, stageIndex) => {
+      const from = stages[stageIndex];
+      const next = stages[stageIndex + 1];
+      const wrongChoices = shuffle(worldLocations.filter(location =>
+        location.city !== from.city && location.city !== next?.city
+      )).slice(0, next ? 2 : 3);
+      const choices = wrongChoices.map(location => ({
+        ...location,
+        correct: false,
+        duration: estimateDuration(from, location)
+      }));
+
+      if (next) {
+        choices.push({ ...next, correct: true, duration: estimateDuration(from, next) });
+      }
+
+      return shuffle(choices);
+    };
+
     const createAvailableLocations = () => {
       const chosen = shuffle(locationCatalog).slice(0, 4);
       const clueLocations = new Set(shuffle(chosen).slice(0, 3).map(item => item.id));
 
-      return chosen.map((item, index) => ({
+      return chosen.map(item => ({
         ...item,
         hasClue: clueLocations.has(item.id),
-        informant: informants[index % informants.length]
+        informant: createInformant()
       }));
     };
 
@@ -243,6 +234,7 @@
     }
 
     function App() {
+      const [gameItinerary, setGameItinerary] = useState(() => createGameItinerary());
       const [stage, setStage] = useState(0);
       const [gameTime, setGameTime] = useState(8 * 60 + 30);
       const [airportOpen, setAirportOpen] = useState(false);
@@ -252,14 +244,17 @@
       const [visited, setVisited] = useState([]);
       const [cluesFound, setCluesFound] = useState([]);
       const [wrongTrips, setWrongTrips] = useState(0);
-      const [wallet, setWallet] = useState(20000);
+      const [wallet, setWallet] = useState(50000);
       const [caught, setCaught] = useState(false);
       const [broke, setBroke] = useState(false);
+      const [detour, setDetour] = useState(null);
       const [availableLocations, setAvailableLocations] = useState(() => createAvailableLocations());
-      const [routeOrder, setRouteOrder] = useState(() => shuffle(itinerary[0].destinations));
+      const [routeOrder, setRouteOrder] = useState(() => createRouteOptions(gameItinerary, 0));
       const animationRef = useRef(null);
 
-      const current = itinerary[stage];
+      const current = gameItinerary[stage];
+      const activeCity = detour || current;
+      const airportDestinations = detour ? detour.destinations : routeOrder;
 
       useEffect(() => {
         return () => cancelAnimationFrame(animationRef.current);
@@ -267,7 +262,7 @@
 
       useEffect(() => {
         const closeWithEscape = (event) => {
-          if (event.key !== "Escape" || travel || caught || broke || locationModal?.phase === "payment" || notice?.returnTrip) return;
+          if (event.key !== "Escape" || travel || caught || broke || locationModal?.phase === "payment") return;
           setAirportOpen(false);
           setLocationModal(null);
           setNotice(null);
@@ -275,7 +270,7 @@
 
         window.addEventListener("keydown", closeWithEscape);
         return () => window.removeEventListener("keydown", closeWithEscape);
-      }, [travel, caught, broke, locationModal?.phase, notice?.returnTrip]);
+      }, [travel, caught, broke, locationModal?.phase]);
 
       useEffect(() => {
         if (wallet > 0 || caught) return;
@@ -288,19 +283,23 @@
       }, [wallet, caught]);
 
       const openLocation = (location) => {
-        const alreadyVisited = visited.includes(`${stage}-${location.id}`);
-        const clueIndex = Math.min(cluesFound.filter(c => c.stage === stage).length, current.clues.length - 1);
-        const clue = location.hasClue ? current.clues[clueIndex] : null;
+        const visitKey = detour ? `detour-${detour.city}-${location.id}` : `${stage}-${location.id}`;
+        const alreadyVisited = visited.includes(visitKey);
+        const clueSource = current.final ? finalProximityClues : gameItinerary[stage + 1].clues;
+        const availableClues = clueSource.filter(clue =>
+          !cluesFound.some(found => found.stage === stage && found.clue === clue)
+        );
+        const clue = !detour && location.hasClue ? availableClues[0] : null;
 
         if (alreadyVisited) {
           setLocationModal({ ...location, clue, alreadyVisited, phase: "dialogue" });
           return;
         }
 
-        animateLocationVisit(location, clue);
+        animateLocationVisit(location, clue, visitKey);
       };
 
-      const animateLocationVisit = (location, clue) => {
+      const animateLocationVisit = (location, clue, visitKey) => {
         const start = gameTime;
         const end = gameTime + 120;
         const startWallet = wallet;
@@ -334,7 +333,7 @@
 
           setGameTime(end);
           setWallet(endWallet);
-          setVisited(previous => [...previous, `${stage}-${location.id}`]);
+          setVisited(previous => [...previous, visitKey]);
           if (clue) {
             setCluesFound(previous => [...previous, { stage, location: location.label, clue }]);
           }
@@ -393,88 +392,61 @@
       const finishTravel = (destination) => {
         setTravel(null);
 
-        if (destination.correct && !current.final) {
+        if (destination.returnToOrigin) {
+          setDetour(null);
+          setNotice({
+            type: "success",
+            title: `Retorno confirmado: ${destination.city}`,
+            message: "Você voltou ao último ponto de investigação. Retome a busca pelo rastro correto."
+          });
+        } else if (destination.correct && !current.final) {
           const nextStage = stage + 1;
           setStage(nextStage);
           setVisited([]);
           setCluesFound([]);
           setAvailableLocations(createAvailableLocations());
-          setRouteOrder(shuffle(itinerary[nextStage].destinations));
-          setNotice({
-            type: "success",
-            title: `Chegada confirmada: ${destination.city}`,
-            message: "A trilha de Gabriel Tito continua. Procure novos informantes antes que ele escape."
-          });
+          setRouteOrder(createRouteOptions(gameItinerary, nextStage));
         } else {
           setWrongTrips(prev => prev + 1);
-          setNotice({
-            type: "danger",
-            title: "Pista falsa!",
-            message: `Gabriel Tito não passou por ${destination.city}. Você precisa retornar ao ponto de investigação.`,
-            returnTrip: {
-              city: current.city,
-              flag: current.flag,
-              duration: destination.duration
-            }
+          const origin = {
+            country: current.country,
+            city: current.city,
+            flag: current.flag,
+            correct: true,
+            returnToOrigin: true,
+            duration: destination.duration
+          };
+          const detourChoices = shuffle(worldLocations.filter(location =>
+            location.city !== current.city && location.city !== destination.city
+          )).slice(0, 2).map(location => ({
+            ...location,
+            correct: false,
+            duration: estimateDuration(destination, location)
+          }));
+
+          setDetour({
+            ...destination,
+            code: "DESVIO",
+            accent: "from-rose-500 to-amber-500",
+            destinations: [origin, ...detourChoices]
           });
         }
       };
 
-      const animateReturn = (returnTrip) => {
-        const start = gameTime;
-        const end = gameTime + returnTrip.duration;
-        const returnCost = getTravelCost(returnTrip.duration);
-        const startWallet = wallet;
-        const endWallet = wallet - returnCost;
-        const animationDuration = 2400;
-        const startedAt = performance.now();
-        const destination = { city: returnTrip.city, flag: returnTrip.flag };
-
-        setTravel({
-          destination,
-          returning: true,
-          displayWallet: startWallet,
-          progress: 0
-        });
-
-        const frame = (now) => {
-          const raw = Math.min((now - startedAt) / animationDuration, 1);
-          const displayWallet = startWallet + (endWallet - startWallet) * easeInOutCubic(raw);
-
-          setTravel({
-            destination,
-            returning: true,
-            displayWallet,
-            progress: raw
-          });
-
-          if (raw < 1) {
-            animationRef.current = requestAnimationFrame(frame);
-            return;
-          }
-
-          setGameTime(end);
-          setWallet(endWallet);
-          setTimeout(() => setTravel(null), 350);
-        };
-
-        animationRef.current = requestAnimationFrame(frame);
-      };
-
       const continueNotice = () => {
-        const returnTrip = notice.returnTrip;
         setNotice(null);
-        if (returnTrip) animateReturn(returnTrip);
       };
 
       const capture = () => {
-        if (current.final && cluesFound.length >= 2) {
+        if (!detour && current.final && cluesFound.length >= 2) {
           setCaught(true);
         } else {
           setNotice({
             type: "warning",
             title: "Ainda não é hora",
-            message: current.final
+            message: detour
+              ? `Gabriel Tito não está em ${detour.city}. Volte para ${current.city} pelo aeroporto.`
+              : current.final
               ? "Encontre pelo menos duas pistas antes de iniciar a operação de captura."
               : "Gabriel Tito já deixou esta cidade. Descubra o próximo destino no aeroporto."
           });
@@ -492,11 +464,14 @@
         setVisited([]);
         setCluesFound([]);
         setWrongTrips(0);
-        setWallet(20000);
+        setWallet(50000);
         setCaught(false);
         setBroke(false);
+        setDetour(null);
         setAvailableLocations(createAvailableLocations());
-        setRouteOrder(shuffle(itinerary[0].destinations));
+        const newItinerary = createGameItinerary();
+        setGameItinerary(newItinerary);
+        setRouteOrder(createRouteOptions(newItinerary, 0));
       };
 
       return (
@@ -543,7 +518,7 @@
 
             <div className="grid gap-5 lg:grid-cols-[1.35fr_.65fr]">
               <section className="relative min-h-[580px] overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900 shadow-panel">
-                <div className={`absolute inset-0 bg-gradient-to-br ${current.accent} opacity-15`}></div>
+                <div className={`absolute inset-0 bg-gradient-to-br ${activeCity.accent} opacity-15`}></div>
                 <div className="absolute inset-0 opacity-30" style={{
                   backgroundImage: "radial-gradient(circle at 20% 30%, rgba(255,255,255,.25) 0 1px, transparent 2px), radial-gradient(circle at 80% 60%, rgba(255,255,255,.18) 0 1px, transparent 2px)",
                   backgroundSize: "70px 70px, 90px 90px"
@@ -556,16 +531,16 @@
                         <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
                         Investigação ativa
                       </div>
-                      <h2 className="font-display text-4xl uppercase leading-none text-white sm:text-6xl">{current.city}</h2>
+                      <h2 className="font-display text-4xl uppercase leading-none text-white sm:text-6xl">{activeCity.city}</h2>
                       <p className="mt-2 flex items-center gap-2 text-lg text-slate-300">
-                        <span className="text-3xl">{current.flag}</span>
-                        {current.country}
+                        <span className="text-3xl">{activeCity.flag}</span>
+                        {activeCity.country}
                       </p>
                     </div>
 
                     <div className="rounded-2xl border border-white/10 bg-slate-950/35 p-4 text-right backdrop-blur-md">
                       <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-500">Código da operação</p>
-                      <p className="mt-1 font-mono text-2xl font-black text-cyan-300">GT-{current.code}-0{stage + 1}</p>
+                      <p className="mt-1 font-mono text-2xl font-black text-cyan-300">GT-{activeCity.code}-0{stage + 1}</p>
                     </div>
                   </div>
 
@@ -575,11 +550,11 @@
                       <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cyan-300/20 animate-[spin_24s_linear_infinite]"></div>
                       <div className="relative mx-auto flex h-60 w-60 items-center justify-center rounded-full border border-white/10 bg-slate-950/50 shadow-glow backdrop-blur-xl animate-float sm:h-72 sm:w-72">
                         <div className="absolute inset-4 rounded-full border border-white/5"></div>
-                        <div className="text-center">
-                          <div className="text-7xl sm:text-8xl">{current.flag}</div>
-                          <p className="mt-4 text-xs font-bold uppercase tracking-[0.35em] text-cyan-300">Área de busca</p>
-                          <p className="mt-1 text-sm text-slate-400">{current.final ? "Suspeito próximo" : "Rastro detectado"}</p>
-                        </div>
+                        <img
+                          src="./gabriel.png"
+                          alt="Gabriel Tito"
+                          className="absolute inset-4 rounded-full object-cover"
+                        />
                       </div>
                     </div>
                   </div>
@@ -592,7 +567,7 @@
 
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                       {availableLocations.map(location => {
-                        const isVisited = visited.includes(`${stage}-${location.id}`);
+                        const isVisited = visited.includes(detour ? `detour-${detour.city}-${location.id}` : `${stage}-${location.id}`);
                         return (
                           <button
                             key={location.id}
@@ -638,7 +613,7 @@
                     <button
                       onClick={capture}
                       className={`flex w-full items-center justify-between rounded-2xl border px-5 py-4 font-bold transition ${
-                        current.final
+                        current.final && !detour
                           ? "border-rose-400/40 bg-rose-400/10 text-rose-200 hover:bg-rose-400/20"
                           : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
                       }`}
@@ -694,7 +669,7 @@
                     <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-cyan-300">Terminal internacional</p>
                     <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">Escolha o próximo destino</h2>
                     <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">
-                      Três rotas estão disponíveis. Apenas uma segue o verdadeiro caminho de Gabriel Tito.
+                    Três rotas estão disponíveis. Apenas uma segue o verdadeiro caminho de Gabriel Tito.
                     </p>
                   </div>
                   <button
@@ -707,7 +682,7 @@
                 </div>
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-3">
-                  {routeOrder.map(destination => (
+                  {airportDestinations.map(destination => (
                     <button
                       key={destination.city}
                       onClick={() => animateTravel(destination)}
@@ -892,18 +867,10 @@
                     Seu trabalho de investigação conectou as pistas corretas e encerrou a perseguição internacional.
                   </p>
 
-                  <div className="mx-auto mt-7 grid max-w-lg grid-cols-3 gap-3">
+                  <div className="mx-auto mt-7 max-w-lg">
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                       <p className="text-[9px] uppercase tracking-wider text-slate-500">Carteira</p>
                       <p className="mt-1 font-mono text-sm font-black text-amber-300 sm:text-xl">{formatCurrency(wallet)}</p>
-                    </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <p className="text-[9px] uppercase tracking-wider text-slate-500">Erros</p>
-                      <p className="mt-1 font-mono text-xl font-black text-white">{wrongTrips}</p>
-                    </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <p className="text-[9px] uppercase tracking-wider text-slate-500">Hora final</p>
-                      <p className="mt-1 font-mono text-xl font-black text-cyan-300">{formatTime(gameTime)}</p>
                     </div>
                   </div>
 
