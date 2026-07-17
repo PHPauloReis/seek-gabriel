@@ -4,6 +4,8 @@
 
 Este projeto é uma página única (`index.html`) para o jogo **Pra onde foi Gabriel Tito?**. A interface usa React 18, ReactDOM, Babel e Tailwind CSS carregados por CDN; não há processo de build, gerenciador de pacotes ou servidor obrigatório.
 
+Mantenha o `README.md` atualizado com as regras de jogo, instruções de execução e publicação.
+
 ## Convenções de implementação
 
 - Mantenha HTML, estilos Tailwind e lógica React no `index.html`.
@@ -44,3 +46,8 @@ Este projeto é uma página única (`index.html`) para o jogo **Pra onde foi Gab
 - Modais devem usar `role="dialog"`, `aria-modal="true"` e ter um mecanismo claro de fechamento, quando aplicável.
 - Teste manualmente o fluxo: visitar locais, escolher rota correta e incorreta, animação de viagem, captura e reinício.
 - Ao testar uma rota incorreta, confirme a sequência completa: ida com redução animada da carteira, chegada normal à cidade de desvio sem pistas, escolha manual do retorno e retomada da cidade original.
+
+## Deploy
+
+- O workflow `.github/workflows/deploy-pages.yml` publica o site estático no GitHub Pages após pushes para `main` ou `master`, e também pode ser executado manualmente.
+- No repositório do GitHub, configure **Settings → Pages → Build and deployment → Source** como **GitHub Actions** antes do primeiro deploy.
